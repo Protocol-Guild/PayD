@@ -1,0 +1,23 @@
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_process_batch() {
+        let batch = Batch {
+            recipients: vec![
+                (BatchRecipient::new("recipient1"), 100),
+                (BatchRecipient::new("recipient2"), 200),
+            ],
+        };
+
+        let storage = Storage::get();
+        let pre_computed_totals = compute_totals(&batch.recipients);
+
+        process_batch(batch);
+
+        // Verify that the balances have been updated correctly
+        assert_eq!(storage.get_balance("recipient1"), 100);
+        assert_eq!(storage.get_balance("recipient2"), 200);
+    }
+}
